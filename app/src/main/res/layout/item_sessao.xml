@@ -49,7 +49,7 @@
             android:layout_height="40dp"
             android:src="@android:drawable/ic_menu_delete"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:tint="#E63946"/>
+            app:tint="#E63946" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>
