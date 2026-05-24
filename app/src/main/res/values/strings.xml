@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Cinema</string>
+    <string name="pontos_placeholder">0 pontos fidelidade</string>
     <string-array name="tipos_ingresso">
         <item>Inteira</item>
         <item>Meia-entrada</item>
-        <string name="pontos_placeholder">0 pontos fidelidade</string>
     </string-array>
 </resources>

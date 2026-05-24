@@ -38,8 +38,7 @@ public class ClienteAdapter extends RecyclerView.Adapter<ClienteAdapter.ViewHold
         Cliente cliente = clientes.get(position);
         holder.txtNome.setText(cliente.getNome());
         holder.txtEmail.setText(cliente.getEmail());
-        holder.txtPontos.setText("⭐ " + holder.itemView.getContext()
-                .getString(R.string.pontos_placeholder));
+        holder.txtPontos.setText("⭐ " + holder.itemView.getContext().getString(R.string.pontos_placeholder));
         holder.btnExcluir.setOnClickListener(v -> listener.onExcluir(cliente));
     }
 

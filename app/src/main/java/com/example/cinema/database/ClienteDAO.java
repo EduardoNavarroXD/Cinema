@@ -87,4 +87,14 @@ public class ClienteDAO {
                 new String[]{String.valueOf(clienteId)});
         db.close();
     }
+
+    public void atualizar(Cliente cliente) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("nome", cliente.getNome());
+        cv.put("email", cliente.getEmail());
+        cv.put("telefone", cliente.getTelefone());
+        db.update("clientes", cv, "id=?", new String[]{String.valueOf(cliente.getId())});
+        db.close();
+    }
 }

@@ -1,26 +1,41 @@
 package com.example.cinema;
 
-import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        DataSeeder.popular(this);
+
         setContentView(R.layout.activity_main);
 
-        findViewById(R.id.btnFilmes).setOnClickListener(v ->
-                startActivity(new Intent(this, FilmesActivity.class)));
+        // abre HomeFragment por padrão
+        carregarFragment(new HomeFragment());
 
-        findViewById(R.id.btnSessoes).setOnClickListener(v ->
-                startActivity(new Intent(this, SessoesActivity.class)));
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                carregarFragment(new HomeFragment());
+            } else if (id == R.id.nav_ingressos) {
+                carregarFragment(new IngressosFragment());
+            } else if (id == R.id.nav_perfil) {
+                carregarFragment(new PerfilFragment());
+            }
+            return true;
+        });
+    }
 
-        findViewById(R.id.btnIngressos).setOnClickListener(v ->
-                startActivity(new Intent(this, IngressoActivity.class)));
-
-        findViewById(R.id.btnClientes).setOnClickListener(v ->
-                startActivity(new Intent(this, ClienteActivity.class)));
+    private void carregarFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.frameContainer, fragment)
+                .commit();
     }
 }

@@ -37,7 +37,13 @@ public class FilmeAdapter extends RecyclerView.Adapter<FilmeAdapter.ViewHolder> 
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Filme filme = filmes.get(position);
         holder.txtTitulo.setText(filme.getTitulo());
-        holder.txtGenero.setText(filme.getGenero() + " · " + filme.getDuracaoMinutos() + " min");
+
+        // formata duração como "2h 47min"
+        int h = filme.getDuracaoMinutos() / 60;
+        int m = filme.getDuracaoMinutos() % 60;
+        String duracao = h + "h " + m + "min";
+        holder.txtGenero.setText(filme.getGenero() + "  ·  " + duracao);
+
         holder.btnExcluir.setOnClickListener(v -> listener.onExcluir(filme));
     }
 

@@ -12,8 +12,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Cinema">
         <activity android:name=".FilmesActivity" android:label="Filmes"/>
+        <activity android:name=".AssentosActivity" android:label="Assentos"/>
         <activity android:name=".SessoesActivity" android:label="Sessões"/>
-        <activity android:name=".IngressoActivity" android:label="Comprar Ingresso"/>
         <activity android:name=".ClienteActivity" android:label="Clientes"/>
         <activity
             android:name=".MainActivity"

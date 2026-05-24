@@ -15,6 +15,7 @@ public class SessaoAdapter extends RecyclerView.Adapter<SessaoAdapter.ViewHolder
 
     public interface OnSessaoListener {
         void onExcluir(Sessao sessao);
+        void onComprar(Sessao sessao);
     }
 
     private final List<Sessao> sessoes;
@@ -40,6 +41,7 @@ public class SessaoAdapter extends RecyclerView.Adapter<SessaoAdapter.ViewHolder
         holder.txtDataHora.setText(sessao.getData() + " às " + sessao.getHorario());
         holder.txtPreco.setText(String.format("R$ %.2f", sessao.getPrecoBase()));
         holder.btnExcluir.setOnClickListener(v -> listener.onExcluir(sessao));
+        holder.itemView.setOnClickListener(v -> listener.onComprar(sessao));
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.example.cinema;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
+import android.text.InputType;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -50,6 +51,16 @@ public class ClienteActivity extends AppCompatActivity {
         findViewById(R.id.fabAddCliente).setOnClickListener(v -> mostrarDialogAddCliente());
     }
 
+    public void atualizar(Cliente cliente) {
+        // Usa o DAO para atualizar no banco de dados
+        dao.atualizar(cliente);
+        
+        // Atualiza a lista local e a interface
+        clientes.clear();
+        clientes.addAll(dao.listarTodos());
+        adapter.notifyDataSetChanged();
+    }
+
     private void mostrarDialogAddCliente() {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -61,12 +72,12 @@ public class ClienteActivity extends AppCompatActivity {
 
         EditText etEmail = new EditText(this);
         etEmail.setHint("E-mail");
-        etEmail.setInputType(android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        etEmail.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         layout.addView(etEmail);
 
         EditText etTelefone = new EditText(this);
         etTelefone.setHint("Telefone");
-        etTelefone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+        etTelefone.setInputType(InputType.TYPE_CLASS_PHONE);
         layout.addView(etTelefone);
 
         new AlertDialog.Builder(this)
@@ -98,5 +109,6 @@ public class ClienteActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
+
     }
 }

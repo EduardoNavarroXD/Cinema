@@ -1,6 +1,7 @@
 package com.example.cinema;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -34,19 +35,32 @@ public class SessoesActivity extends AppCompatActivity {
 
         RecyclerView recycler = findViewById(R.id.recyclerSessoes);
         recycler.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new SessaoAdapter(sessoes, sessao -> {
-            new AlertDialog.Builder(this)
-                    .setTitle("Remover Sessão")
-                    .setMessage("Deseja remover esta sessão?")
-                    .setPositiveButton("Remover", (d, w) -> {
-                        dao.excluir(sessao.getId());
-                        sessoes.remove(sessao);
-                        adapter.notifyDataSetChanged();
-                        Toast.makeText(this, "Sessão removida!", Toast.LENGTH_SHORT).show();
-                    })
-                    .setNegativeButton("Cancelar", null)
-                    .show();
+
+        adapter = new SessaoAdapter(sessoes, new SessaoAdapter.OnSessaoListener() {
+            @Override
+            public void onExcluir(Sessao sessao) {
+                new AlertDialog.Builder(SessoesActivity.this)
+                        .setTitle("Remover Sessão")
+                        .setMessage("Deseja remover esta sessão?")
+                        .setPositiveButton("Remover", (d, w) -> {
+                            dao.excluir(sessao.getId());
+                            sessoes.remove(sessao);
+                            adapter.notifyDataSetChanged();
+                            Toast.makeText(SessoesActivity.this,
+                                    "Sessão removida!", Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton("Cancelar", null)
+                        .show();
+            }
+
+            @Override
+            public void onComprar(Sessao sessao) {
+                Intent intent = new Intent(SessoesActivity.this, AssentosActivity.class);
+                intent.putExtra("sessao_id", sessao.getId());
+                startActivity(intent);
+            }
         });
+
         recycler.setAdapter(adapter);
 
         findViewById(R.id.fabAddSessao).setOnClickListener(v -> mostrarDialogAddSessao());
@@ -89,18 +103,21 @@ public class SessoesActivity extends AppCompatActivity {
                 .setTitle("Nova Sessão")
                 .setView(layout)
                 .setPositiveButton("Salvar", (d, w) -> {
-                    String data = etData.getText().toString().trim();
-                    String horario = etHorario.getText().toString().trim();
+                    String data     = etData.getText().toString().trim();
+                    String horario  = etHorario.getText().toString().trim();
                     String precoStr = etPreco.getText().toString().trim();
 
                     if (data.isEmpty() || horario.isEmpty() || precoStr.isEmpty()) {
-                        Toast.makeText(this, "Preencha todos os campos!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Preencha todos os campos!",
+                                Toast.LENGTH_SHORT).show();
                         return;
                     }
 
                     Filme filmeSelecionado = (Filme) spinnerFilme.getSelectedItem();
-                    Sessao sessao = new Sessao(filmeSelecionado.getId(), 1,
-                            horario, data, Double.parseDouble(precoStr));
+                    Sessao sessao = new Sessao(
+                            filmeSelecionado.getId(), 1,
+                            horario, data,
+                            Double.parseDouble(precoStr));
                     sessao.setNomeFilme(filmeSelecionado.getTitulo());
 
                     long id = dao.inserir(sessao);
