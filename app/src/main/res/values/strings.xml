@@ -5,4 +5,5 @@
         <item>Inteira</item>
         <item>Meia-entrada</item>
     </string-array>
+    <string name="title_activity_pagamento">activity_pagamento</string>
 </resources>

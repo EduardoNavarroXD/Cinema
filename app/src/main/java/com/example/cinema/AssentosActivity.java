@@ -6,12 +6,7 @@ import android.view.View;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
-import com.example.cinema.database.ClienteDAO;
-import com.example.cinema.database.IngressoDAO;
 import com.example.cinema.database.SessaoDAO;
-import com.example.cinema.model.CartaoFidelidade;
-import com.example.cinema.model.Cliente;
-import com.example.cinema.model.Ingresso;
 import com.example.cinema.model.Sessao;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,66 +14,48 @@ import java.util.List;
 
 public class AssentosActivity extends AppCompatActivity {
 
-    // fileiras e qtd de assentos por fileira
     private static final String[] FILEIRAS = {"A","B","C","D","E","F","G","H"};
     private static final int[]    COLUNAS  = { 6,  8, 10, 10, 10, 10,  8,  6};
 
-    private String assentoSelecionado = null;
-    private Button btnAnterior = null;
+    private final List<String> selecionados = new ArrayList<>();
+    private final List<Button> botoesSelecionados = new ArrayList<>();
 
     private Sessao sessao;
-    private List<Cliente> clientes;
 
-    private TextView txtAssentoSelecionado;
-    private TextView txtValorAssento;
+    private TextView txtAssentosSelecionados;
+    private TextView txtTotalAssentos;
+    private TextView txtPrecoBase;
     private CardView cardResumo;
-    private Spinner  spinnerTipo;
 
-    // assentos já ocupados (vindos do banco)
-    private List<String> ocupados = new ArrayList<>();
+    private final List<String> ocupados = Arrays.asList(
+            "A2","A5","B3","B7","C1","C5","C9",
+            "D4","D6","E2","E8","F3","F7","G2","G6");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_assentos);
-        setTitle("Escolha o Assento");
+        setTitle("Escolha os assentos");
 
         int sessaoId = getIntent().getIntExtra("sessao_id", -1);
-
-        SessaoDAO dao = new SessaoDAO(this);
-        List<Sessao> todas = dao.listarTodas();
-        for (Sessao s : todas) {
+        for (Sessao s : new SessaoDAO(this).listarTodas()) {
             if (s.getId() == sessaoId) { sessao = s; break; }
         }
-
         if (sessao == null) { finish(); return; }
 
-        clientes = new ClienteDAO(this).listarTodos();
+        ((TextView) findViewById(R.id.txtTituloSessao)).setText(sessao.getNomeFilme());
+        ((TextView) findViewById(R.id.txtInfoSessao)).setText(
+                sessao.getData() + "  ·  " + sessao.getHorario() +
+                        "  ·  R$ " + String.format("%.2f", sessao.getPrecoBase()) + " por assento");
 
-        // assentos simulados como ocupados para demonstração
-        ocupados = Arrays.asList(
-                "A2","A5","B3","B7","C1","C5","C9",
-                "D4","D6","E2","E8","F3","F7","G2","G6"
-        );
-
-        txtAssentoSelecionado = findViewById(R.id.txtAssentoSelecionado);
-        txtValorAssento       = findViewById(R.id.txtValorAssento);
-        cardResumo            = findViewById(R.id.cardResumo);
-        spinnerTipo           = findViewById(R.id.spinnerTipoAssento);
-
-        TextView txtInfo  = findViewById(R.id.txtInfoSessao);
-        TextView txtPreco = findViewById(R.id.txtPrecoSessaoAssentos);
-        txtInfo.setText(sessao.getNomeFilme() + "  ·  " + sessao.getData() + " às " + sessao.getHorario());
-        txtPreco.setText("Preço base: R$ " + String.format("%.2f", sessao.getPrecoBase()));
-
-        spinnerTipo.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> p, View v, int pos, long id) { atualizarValor(); }
-            @Override public void onNothingSelected(AdapterView<?> p) {}
-        });
+        txtAssentosSelecionados = findViewById(R.id.txtAssentosSelecionados);
+        txtTotalAssentos        = findViewById(R.id.txtTotalAssentos);
+        txtPrecoBase            = findViewById(R.id.txtPrecoBase);
+        cardResumo              = findViewById(R.id.cardResumo);
 
         construirMapa();
 
-        findViewById(R.id.btnConfirmarAssento).setOnClickListener(v -> confirmarCompra());
+        findViewById(R.id.btnContinuar).setOnClickListener(v -> irParaResumo());
     }
 
     private void construirMapa() {
@@ -89,36 +66,24 @@ public class AssentosActivity extends AppCompatActivity {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-
-            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT);
-            rowParams.setMargins(0, 0, 0, 8);
-            row.setLayoutParams(rowParams);
+            rp.setMargins(0, 0, 0, 8);
+            row.setLayoutParams(rp);
 
-            // label da fileira (esquerda)
-            TextView label = new TextView(this);
-            label.setText(FILEIRAS[fi]);
-            label.setTextSize(13);
-            label.setTextColor(0xFF888888);
-            label.setTypeface(null, android.graphics.Typeface.BOLD);
-            LinearLayout.LayoutParams lblParams = new LinearLayout.LayoutParams(36, LinearLayout.LayoutParams.WRAP_CONTENT);
-            label.setLayoutParams(lblParams);
-            label.setGravity(android.view.Gravity.CENTER);
-            row.addView(label);
+            TextView lbl = criarLabel(FILEIRAS[fi]);
+            row.addView(lbl);
 
-            // assentos
             for (int col = 1; col <= COLUNAS[fi]; col++) {
                 String id = FILEIRAS[fi] + col;
                 Button btn = new Button(this);
                 btn.setText(String.valueOf(col));
                 btn.setTextSize(10);
                 btn.setPadding(0, 0, 0, 0);
-
-                LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
-                        dpToPx(34), dpToPx(30));
-                btnParams.setMargins(3, 0, 3, 0);
-                btn.setLayoutParams(btnParams);
+                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(36), dp(30));
+                bp.setMargins(3, 0, 3, 0);
+                btn.setLayoutParams(bp);
 
                 if (ocupados.contains(id)) {
                     btn.setBackgroundResource(R.drawable.bg_assento_ocupado);
@@ -128,97 +93,72 @@ public class AssentosActivity extends AppCompatActivity {
                     btn.setBackgroundResource(R.drawable.bg_assento_livre);
                     btn.setTextColor(0xFF2E7D32);
                     btn.setTag(id);
-                    btn.setOnClickListener(v -> selecionarAssento((String) v.getTag(), (Button) v));
+                    btn.setOnClickListener(v -> toggleAssento((String) v.getTag(), (Button) v));
                 }
-
                 row.addView(btn);
             }
 
-            // label da fileira (direita)
-            TextView labelDir = new TextView(this);
-            labelDir.setText(FILEIRAS[fi]);
-            labelDir.setTextSize(13);
-            labelDir.setTextColor(0xFF888888);
-            labelDir.setTypeface(null, android.graphics.Typeface.BOLD);
-            labelDir.setLayoutParams(lblParams);
-            labelDir.setGravity(android.view.Gravity.CENTER);
-            row.addView(labelDir);
-
+            row.addView(criarLabel(FILEIRAS[fi]));
             layoutMapa.addView(row);
         }
     }
 
-    private void selecionarAssento(String id, Button btn) {
-        // deseleciona anterior
-        if (btnAnterior != null) {
-            btnAnterior.setBackgroundResource(R.drawable.bg_assento_livre);
-            btnAnterior.setTextColor(0xFF2E7D32);
+    private void toggleAssento(String id, Button btn) {
+        if (selecionados.contains(id)) {
+            selecionados.remove(id);
+            botoesSelecionados.remove(btn);
+            btn.setBackgroundResource(R.drawable.bg_assento_livre);
+            btn.setTextColor(0xFF2E7D32);
+        } else {
+            selecionados.add(id);
+            botoesSelecionados.add(btn);
+            btn.setBackgroundResource(R.drawable.bg_assento_selecionado);
+            btn.setTextColor(0xFFFFFFFF);
         }
+        atualizarResumo();
+    }
 
-        if (id.equals(assentoSelecionado)) {
-            // toque no mesmo = deseleciona
-            assentoSelecionado = null;
-            btnAnterior = null;
+    private void atualizarResumo() {
+        if (selecionados.isEmpty()) {
             cardResumo.setVisibility(View.GONE);
             return;
         }
-
-        btn.setBackgroundResource(R.drawable.bg_assento_selecionado);
-        btn.setTextColor(0xFFFFFFFF);
-        assentoSelecionado = id;
-        btnAnterior = btn;
-
-        txtAssentoSelecionado.setText("Fileira " + id.charAt(0) + "  Nº " + id.substring(1));
-        atualizarValor();
         cardResumo.setVisibility(View.VISIBLE);
+        String lista = String.join("  ·  ", selecionados);
+        int qtd = selecionados.size();
+        double total = qtd * sessao.getPrecoBase();
+
+        txtAssentosSelecionados.setText(qtd + " assento(s): " + lista);
+        txtTotalAssentos.setText(String.format("R$ %.2f", total));
+        txtPrecoBase.setText("R$ " + String.format("%.2f", sessao.getPrecoBase()) +
+                " × " + qtd + " ingresso(s)");
     }
 
-    private void atualizarValor() {
-        if (sessao == null) return;
-        String tipo = spinnerTipo.getSelectedItem() != null
-                ? spinnerTipo.getSelectedItem().toString() : "Inteira";
-        double valor = tipo.equals("Meia-entrada")
-                ? sessao.getPrecoBase() / 2 : sessao.getPrecoBase();
-        txtValorAssento.setText(String.format("R$ %.2f", valor));
-    }
-
-    private void confirmarCompra() {
-        if (assentoSelecionado == null) {
-            Toast.makeText(this, "Selecione um assento!", Toast.LENGTH_SHORT).show();
+    private void irParaResumo() {
+        if (selecionados.isEmpty()) {
+            Toast.makeText(this, "Selecione pelo menos um assento!", Toast.LENGTH_SHORT).show();
             return;
         }
-        if (clientes.isEmpty()) {
-            Toast.makeText(this, "Nenhum cliente cadastrado!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // usa o primeiro cliente por padrão (pode evoluir para spinner)
-        Cliente cliente = clientes.get(0);
-        String tipo = spinnerTipo.getSelectedItem().toString();
-        double valor = tipo.equals("Meia-entrada")
-                ? sessao.getPrecoBase() / 2 : sessao.getPrecoBase();
-
-        Ingresso ingresso = new Ingresso(
-                sessao.getId(), cliente.getId(),
-                assentoSelecionado, valor, tipo);
-        new IngressoDAO(this).inserir(ingresso);
-
-        // pontua cartão fidelidade
-        ClienteDAO clienteDAO = new ClienteDAO(this);
-        CartaoFidelidade cartao = clienteDAO.buscarCartaoPorCliente(cliente.getId());
-        if (cartao != null) {
-            cartao.adicionarPontos(10);
-            clienteDAO.atualizarPontos(cliente.getId(), cartao.getPontos());
-        }
-
-        Toast.makeText(this,
-                "Ingresso comprado! Assento " + assentoSelecionado +
-                        " — R$ " + String.format("%.2f", valor),
-                Toast.LENGTH_LONG).show();
-        finish();
+        Intent intent = new Intent(this, ResumoPedidoActivity.class);
+        intent.putExtra("sessao_id", sessao.getId());
+        intent.putStringArrayListExtra("assentos", new ArrayList<>(selecionados));
+        startActivity(intent);
     }
 
-    private int dpToPx(int dp) {
-        return Math.round(dp * getResources().getDisplayMetrics().density);
+    private TextView criarLabel(String texto) {
+        TextView lbl = new TextView(this);
+        lbl.setText(texto);
+        lbl.setTextSize(12);
+        lbl.setTextColor(0xFF888888);
+        lbl.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(28),
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        lbl.setLayoutParams(p);
+        lbl.setGravity(android.view.Gravity.CENTER);
+        return lbl;
+    }
+
+    private int dp(int val) {
+        return Math.round(val * getResources().getDisplayMetrics().density);
     }
 }

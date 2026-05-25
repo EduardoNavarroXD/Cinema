@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -8,44 +9,45 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:background="#E63946"
+        android:padding="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtTituloSessao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"/>
 
         <TextView
             android:id="@+id/txtInfoSessao"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="15sp"
-            android:textColor="#888888"
-            android:layout_marginBottom="4dp"/>
-
-        <TextView
-            android:id="@+id/txtPrecoSessaoAssentos"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:textColor="#2D6A4F"
-            android:layout_marginBottom="16dp"/>
+            android:textSize="12sp"
+            android:textColor="#FFCCCC"
+            android:layout_marginTop="2dp"/>
 
     </LinearLayout>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="36dp"
-        android:text="◀  TELA  ▶"
+        android:text="◀   T E L A   ▶"
         android:gravity="center"
-        android:textSize="12sp"
+        android:textSize="11sp"
         android:textColor="#AAAAAA"
         android:letterSpacing="0.2"
         android:background="#E0E0E0"
         android:layout_marginHorizontal="24dp"
-        android:layout_marginBottom="20dp"/>
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"/>
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
+        android:layout_weight="1">
 
         <ScrollView
             android:layout_width="wrap_content"
@@ -56,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp"
+                android:padding="12dp"
                 android:gravity="center_horizontal"/>
 
         </ScrollView>
@@ -66,53 +68,42 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="16dp"
         android:gravity="center"
-        android:layout_marginBottom="8dp">
+        android:padding="8dp">
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginEnd="20dp">
-            <View android:layout_width="18dp" android:layout_height="16dp"
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginEnd="16dp">
+            <View android:layout_width="16dp" android:layout_height="14dp"
                 android:background="@drawable/bg_assento_livre"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="  Disponível" android:textSize="12sp" android:textColor="#666666"/>
+                android:text="  Livre" android:textSize="11sp" android:textColor="#666666"/>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginEnd="20dp">
-            <View android:layout_width="18dp" android:layout_height="16dp"
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginEnd="16dp">
+            <View android:layout_width="16dp" android:layout_height="14dp"
                 android:background="@drawable/bg_assento_selecionado"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="  Selecionado" android:textSize="12sp" android:textColor="#666666"/>
+                android:text="  Selecionado" android:textSize="11sp" android:textColor="#666666"/>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-            <View android:layout_width="18dp" android:layout_height="16dp"
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="16dp" android:layout_height="14dp"
                 android:background="@drawable/bg_assento_ocupado"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="  Ocupado" android:textSize="12sp" android:textColor="#666666"/>
+                android:text="  Ocupado" android:textSize="11sp" android:textColor="#666666"/>
         </LinearLayout>
 
     </LinearLayout>
 
     <androidx.cardview.widget.CardView
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/cardResumo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="12dp"
         android:visibility="gone"
         app:cardCornerRadius="12dp"
         app:cardElevation="6dp">
@@ -121,60 +112,48 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="14dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/txtAssentosSelecionados"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Assento" android:textSize="12sp" android:textColor="#888888"/>
-                    <TextView android:id="@+id/txtAssentoSelecionado"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:textSize="22sp" android:textStyle="bold" android:textColor="#1A1A2E"/>
-                </LinearLayout>
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"/>
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/txtTotalAssentos"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Tipo" android:textSize="12sp" android:textColor="#888888"/>
-                    <Spinner android:id="@+id/spinnerTipoAssento"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:entries="@array/tipos_ingresso"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="end">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Valor" android:textSize="12sp" android:textColor="#888888"/>
-                    <TextView android:id="@+id/txtValorAssento"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:textSize="20sp" android:textStyle="bold" android:textColor="#2D6A4F"/>
-                </LinearLayout>
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#E63946"/>
 
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/txtPrecoBase"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#888888"
+                android:layout_marginBottom="10dp"/>
+
             <Button
-                android:id="@+id/btnConfirmarAssento"
+                android:id="@+id/btnContinuar"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="Confirmar Compra"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="#2D6A4F"/>
+                android:text="Continuar"
+                android:backgroundTint="#E63946"/>
 
         </LinearLayout>
 

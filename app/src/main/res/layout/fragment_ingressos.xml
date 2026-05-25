@@ -5,18 +5,34 @@
     android:orientation="vertical"
     android:background="#F5F5F5">
 
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#E63946"
-        android:padding="16dp">
+        android:padding="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Meus Ingressos"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"/>
+
+        <Button
+            android:id="@+id/btnLimparIngressos"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Limpar"
+            android:textSize="12sp"
+            android:textColor="#E63946"
+            android:backgroundTint="#FFFFFF"
+            android:paddingHorizontal="12dp"/>
+
     </LinearLayout>
 
     <TextView

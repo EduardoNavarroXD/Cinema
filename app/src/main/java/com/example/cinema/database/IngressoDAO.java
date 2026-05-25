@@ -11,6 +11,12 @@ import java.util.List;
 public class IngressoDAO {
     private final DatabaseHelper helper;
 
+    public void limparPorCliente(int clienteId) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        db.delete("ingressos", "cliente_id=?", new String[]{String.valueOf(clienteId)});
+        db.close();
+    }
+
     public IngressoDAO(Context context) {
         helper = new DatabaseHelper(context);
     }

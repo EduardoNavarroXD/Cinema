@@ -11,10 +11,18 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Cinema">
-        <activity android:name=".FilmesActivity" android:label="Filmes"/>
-        <activity android:name=".AssentosActivity" android:label="Assentos"/>
-        <activity android:name=".SessoesActivity" android:label="Sessões"/>
-        <activity android:name=".ClienteActivity" android:label="Clientes"/>
+        <activity
+            android:name=".FilmesActivity"
+            android:label="Filmes" />
+        <activity
+            android:name=".AssentosActivity"
+            android:label="Assentos" />
+        <activity
+            android:name=".SessoesActivity"
+            android:label="Sessões" />
+        <activity
+            android:name=".ClienteActivity"
+            android:label="Clientes" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -24,6 +32,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ResumoPedidoActivity"
+            android:label="Resumo" />
+
+        <activity
+            android:name=".PagamentoActivity"
+            android:label="Pagamento" />
+
+        <activity
+            android:name=".ConfirmacaoActivity"
+            android:label="Confirmacao" />
+
     </application>
 
 </manifest>
